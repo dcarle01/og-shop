@@ -5,6 +5,27 @@ PassengerNodejs "/home/openga9/nodevenv/public_html/shop.opengateways.com/22/bin
 PassengerAppType node
 PassengerStartupFile app.js
 PassengerAppLogFile "/home/openga9/logs/shop_passenger.log"
+<IfModule mod_rewrite.c>
+Options +SymLinksIfOwnerMatch
+RewriteEngine On
+RewriteOptions AllowNoSlash
+RewriteCond %{DOCUMENT_ROOT} "^(?:/home(?:/openga9(?:/(?:public_html|private_html))?)?)?/?$"
+RewriteRule ^ - [F]
+</IfModule>
+<IfModule LiteSpeed>
+SetEnvIf Request_URI ^ CL_SELECTOR_DIR_RULES
+Deny from env=!CL_SELECTOR_DIR_RULES
+</IfModule>
+ErrorDocument 400 "Bad Request"
+ErrorDocument 401 "Authorization required"
+ErrorDocument 403 "Forbidden"
+ErrorDocument 405 "Method Not Allowed"
+ErrorDocument 406 "Not Acceptable"
+ErrorDocument 410 "Gone"
+ErrorDocument 413 "Request Entity Too Large"
+ErrorDocument 416 "Requested Range Not Satisfiable"
+ErrorDocument 500 "Internal Server Error"
+ErrorDocument 503 "Service Unavailable"
 # DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
 
 # ==============================================
@@ -62,7 +83,7 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
   SetEnvIf Request_URI "^/(?!api/|_next/|assets/).*$" NO_CACHE_PAGE=1
   Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0" env=NO_CACHE_PAGE
   Header set Pragma "no-cache" env=NO_CACHE_PAGE
-
+  
   # Don't cache HTML, JSON, or API responses
   <FilesMatch "\.(html|htm|json)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
@@ -111,7 +132,6 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteRule ^assets/database/ - [F,L]
 </IfModule>
-
 # Block source, dependencies and deployment archives.
 # The document root is the Passenger application root, so anything the Node
 # app does not claim is otherwise served as a static file.
