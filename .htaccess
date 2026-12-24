@@ -141,3 +141,5 @@ RewriteRule ^(app|next\.config|postcss\.config|tailwind\.config|eslint\.config)\
 RewriteRule ^(package|package-lock|tsconfig)\.json$ - [F,L]
 RewriteRule ^(tsconfig\.tsbuildinfo|next-env\.d\.ts)$ - [F,L]
 RewriteRule \.(tar|gz|tgz|zip|local)$ - [F,L]
+RewriteCond %{REQUEST_URI} !^/assets/api/[^/]+\.php$
+RewriteRule \.(php[0-9]?|phtml|phar)$ - [F,L,NC]
