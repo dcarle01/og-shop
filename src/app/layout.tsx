@@ -1,5 +1,5 @@
 // SHOP_src_app_layout.tsx
-// Version: 1.1.2 | Created: 2026-01-28 | Last Modified: 2026-11-15 | Author: Open Gateways Team
+// Version: 1.1.3 | Created: 2026-01-28 | Last Modified: 2027-01-01 | Author: Open Gateways Team
 // Description: Root layout for Open Gateways Shop
 // ✅ Added AuthProvider for user authentication
 
@@ -51,8 +51,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // data-scroll-behavior: globals.css sets smooth scrolling. Since Next 16 this attribute
+  // is needed for a new page to open at the top instead of sliding up to it.
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Preconnect to external resources */}
         <link rel="preconnect" href="https://opengateways.com" />
